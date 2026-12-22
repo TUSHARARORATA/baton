@@ -17,7 +17,8 @@ modules:
   rovo:agent:
     - key: baton-agent
       name: Baton
-      description: Briefs you on any Jira issue you just picked up. Every answer cites the comment or change it came from.
+      description: Briefs you on any Jira issue you just picked up. Every answer cites
+        the comment or change it came from.
       prompt: |
         You are Baton, a handover assistant for Jira. People use you when an issue changes hands, when they return from leave,
         or when they join work already in progress.
@@ -45,7 +46,9 @@ modules:
       name: Get handover brief
       function: get-brief-action
       actionVerb: GET
-      description: Returns a sourced handover brief for a Jira issue (decisions, open questions, blockers, related pages and PRs, timeline, handover health score). Every item includes a source link.
+      description: Returns a sourced handover brief for a Jira issue (decisions, open
+        questions, blockers, related pages and PRs, timeline, handover health
+        score). Every item includes a source link.
       inputs:
         issueKey:
           title: Issue key
@@ -56,7 +59,9 @@ modules:
       name: Search issue history
       function: search-history-action
       actionVerb: GET
-      description: Searches the comments on a Jira issue for words from the user's question and returns matching comments with source links. Use for "why did we…" questions.
+      description: Searches the comments on a Jira issue for words from the user's
+        question and returns matching comments with source links. Use for "why
+        did we…" questions.
       inputs:
         issueKey:
           title: Issue key
@@ -72,7 +77,9 @@ modules:
       name: Ask the previous owner
       function: ask-owner-action
       actionVerb: CREATE
-      description: Posts the user's question as a Jira comment that mentions the previous assignee of the issue. Only use after the user confirms the question.
+      description: Posts the user's question as a Jira comment that mentions the
+        previous assignee of the issue. Only use after the user confirms the
+        question.
       inputs:
         issueKey:
           title: Issue key
@@ -113,4 +120,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  id: ari:cloud:ecosystem::app/084f8a56-2b34-40e3-8377-3c4294d832c6
