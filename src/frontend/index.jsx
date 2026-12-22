@@ -105,6 +105,12 @@ const App = () => {
         {brief.openQuestions.map((q) => <Fact key={q.commentId + q.text} text={q.text} meta={q.author} url={q.url} />)}
       </Section>
 
+      {(brief.answeredQuestions || []).length > 0 && (
+        <Section title="Questions already answered" count={brief.answeredQuestions.length} appearance="success" empty="">
+          {brief.answeredQuestions.map((a) => <Fact key={a.questionUrl + a.question} text={`${a.question} → ${a.answer}`} meta="answered later" url={a.answerUrl} linkText="answer" />)}
+        </Section>
+      )}
+
       <Section title="Blockers" count={brief.blockers.length} appearance="removed" empty="Nothing is blocking this issue.">
         {brief.blockers.map((b) => <Fact key={b.url + b.text} text={b.text} meta={b.status} url={b.url} linkText="open" />)}
       </Section>

@@ -109,3 +109,19 @@ test('brief text cites a source for every decision and question', () => {
   assert.match(text, /focusedCommentId=103/);
   assert.match(text, /Last handover: Asha → Ravi/);
 });
+
+test('a question answered by a later decision is not open, and is listed as answered', () => {
+  const { findOpenQuestions, findAnsweredQuestions } = require('../src/brief');
+  const c = (id, text) => ({ id, author: 'A', accountId: 'a', created: '2026-12-0' + id + 'T00:00:00Z', text, url: 'u' + id });
+  const comments = [
+    c(1, 'Should we retry with a fixed 5-minute delay or exponential backoff?'),
+    c(2, 'Decision: we will use exponential backoff for retry, not a fixed delay.'),
+    c(3, 'Who owns the alert threshold for the failure rate?'),
+  ];
+  const open = findOpenQuestions(comments);
+  assert.equal(open.length, 1);
+  assert.match(open[0].text, /alert threshold/);
+  const answered = findAnsweredQuestions(comments);
+  assert.equal(answered.length, 1);
+  assert.equal(answered[0].answerUrl, 'u2');
+});

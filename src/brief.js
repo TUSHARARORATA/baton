@@ -96,16 +96,58 @@ function findDecisions(comments) {
  * author commented afterwards. If the question @mentions someone, it is open
  * until that person (or anyone else, if we can't resolve the mention) replies.
  */
-function findOpenQuestions(comments) {
+const STOP = new Set('should would could there their about which what when where with from that this have will your them then than into more most also just only over very does done were been being they or and the for are not but our you who how why'.split(' '));
+function keywords(s) {
+  return new Set((s.toLowerCase().match(/[a-z0-9%]+/g) || []).filter((w) => w.length > 3 && !STOP.has(w)));
+}
+
+/** Group adjacent question sentences in one comment ("Who owns X? Ops or us? 5% or 10%?") into one question. */
+function questionsIn(text) {
   const out = [];
+  let run = [];
+  for (const s of sentences(text)) {
+    if (s.endsWith('?')) run.push(s);
+    else if (run.length) {
+      out.push(run.join(' '));
+      run = [];
+    }
+  }
+  if (run.length) out.push(run.join(' '));
+  return out;
+}
+
+/**
+ * Open questions. A question is ANSWERED when either:
+ *  - someone other than its author commented afterwards, or
+ *  - a later decision sentence covers it (shares at least 2 key words), e.g.
+ *    "fixed delay or exponential backoff?" is answered by "Decision: exponential backoff…".
+ * Answered-by-decision questions keep a link to the answer.
+ */
+function findOpenQuestions(comments) {
+  const open = [];
   comments.forEach((c, i) => {
     const later = comments.slice(i + 1);
-    const answered = later.some((l) => l.accountId !== c.accountId || (l.accountId == null && l.author !== c.author));
-    if (answered) return;
-    for (const s of sentences(c.text)) {
-      if (s.endsWith('?')) {
-        out.push({ text: clip(s), author: c.author, accountId: c.accountId, at: c.created, url: c.url, commentId: c.id });
-      }
+    const otherReplied = later.some((l) => l.accountId !== c.accountId || (l.accountId == null && l.author !== c.author));
+    if (otherReplied) return;
+    const laterDecisions = findDecisions(later);
+    for (const q of questionsIn(c.text)) {
+      const qk = keywords(q);
+      const covered = laterDecisions.some((d) => [...keywords(d.text)].filter((w) => qk.has(w)).length >= 2);
+      if (!covered) open.push({ text: clip(q), author: c.author, accountId: c.accountId, at: c.created, url: c.url, commentId: c.id });
+    }
+  });
+  return open;
+}
+
+/** Questions that a later decision answered, with links to both (shown as "answered"). */
+function findAnsweredQuestions(comments) {
+  const out = [];
+  comments.forEach((c, i) => {
+    const laterDecisions = findDecisions(comments.slice(i + 1));
+    for (const q of questionsIn(c.text)) {
+      const qk = keywords(q);
+      const d = laterDecisions.find((x) => [...keywords(x.text)].filter((w) => qk.has(w)).length >= 2);
+      if (d) out.push({ question: clip(q, 160), questionUrl: c.url, answer: d.text, answerUrl: d.url });
     }
   });
   return out;
@@ -242,6 +284,7 @@ function buildBrief({ issue, comments: rawComments, remoteLinks, baseUrl }) {
   const descriptionText = typeof f.description === 'string' ? f.description : adfToText(f.description);
   const decisions = findDecisions(comments);
   const openQuestions = findOpenQuestions(comments);
+  const answeredQuestions = findAnsweredQuestions(comments);
   const timeline = buildTimeline(issue.changelog, issueUrl);
   const handover = lastHandover(issue.changelog);
   const blockers = findBlockers(f.issuelinks, comments, baseUrl);
@@ -259,6 +302,7 @@ function buildBrief({ issue, comments: rawComments, remoteLinks, baseUrl }) {
     timeline,
     decisions,
     openQuestions,
+    answeredQuestions,
     blockers,
     related,
     health,
@@ -281,6 +325,7 @@ function briefToText(b) {
   };
   section('Decisions', b.decisions, (d) => `${d.text} (by ${d.author}, ${d.at.slice(0, 10)}) [source: ${d.url}]`);
   section('Open questions', b.openQuestions, (q) => `${q.text} (asked by ${q.author}) [source: ${q.url}]`);
+  section('Questions already answered', b.answeredQuestions || [], (a) => `${a.question} → ${a.answer} [answer: ${a.answerUrl}]`);
   section('Blockers', b.blockers, (x) => `${x.text} (${x.status}) [source: ${x.url}]`);
   section('Related work', b.related, (r) => `${r.text} [${r.url}]`);
   section('Recent changes', b.timeline.slice(-8), (t) => `${t.at.slice(0, 10)} ${t.who} changed ${t.field}: ${t.from} → ${t.to}`);
@@ -294,6 +339,7 @@ module.exports = {
   normaliseComments,
   findDecisions,
   findOpenQuestions,
+  findAnsweredQuestions,
   buildTimeline,
   lastHandover,
   findBlockers,
