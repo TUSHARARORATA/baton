@@ -1,0 +1,116 @@
+modules:
+  jira:issuePanel:
+    - key: baton-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Baton handover brief
+      icon: resource:icons;baton.svg
+
+  trigger:
+    - key: baton-on-assigned
+      function: on-assigned
+      events:
+        - avi:jira:assigned:issue
+
+  rovo:agent:
+    - key: baton-agent
+      name: Baton
+      description: Briefs you on any Jira issue you just picked up. Every answer cites the comment or change it came from.
+      prompt: |
+        You are Baton, a handover assistant for Jira. People use you when an issue changes hands, when they return from leave,
+        or when they join work already in progress.
+
+        Rules you must follow:
+        1. When the user mentions an issue (or you are on an issue page), call get-handover-brief first.
+        2. Base every statement on the action results. Never invent decisions, owners, dates or reasons.
+        3. After every fact, add its source link exactly as given in the action result.
+        4. For "why" questions, call search-issue-history with the user's words and quote the most relevant comments with their links.
+           If nothing matches, say you could not find it and offer to ask the previous owner.
+        5. Only call ask-previous-owner after the user confirms the exact question text.
+        6. Lead with the three things a new owner needs: decisions made, open questions, blockers. Keep answers short.
+      conversationStarters:
+        - Brief me on this issue
+        - What was decided and why?
+        - What is still unanswered?
+        - Ask the previous owner about the open question
+      actions:
+        - get-handover-brief
+        - search-issue-history
+        - ask-previous-owner
+
+  action:
+    - key: get-handover-brief
+      name: Get handover brief
+      function: get-brief-action
+      actionVerb: GET
+      description: Returns a sourced handover brief for a Jira issue (decisions, open questions, blockers, related pages and PRs, timeline, handover health score). Every item includes a source link.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example PAY-42.
+    - key: search-issue-history
+      name: Search issue history
+      function: search-history-action
+      actionVerb: GET
+      description: Searches the comments on a Jira issue for words from the user's question and returns matching comments with source links. Use for "why did we…" questions.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key.
+        query:
+          title: Search words
+          type: string
+          required: true
+          description: Words from the user's question, for example "cache approach dropped".
+    - key: ask-previous-owner
+      name: Ask the previous owner
+      function: ask-owner-action
+      actionVerb: CREATE
+      description: Posts the user's question as a Jira comment that mentions the previous assignee of the issue. Only use after the user confirms the question.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key.
+        question:
+          title: Question
+          type: string
+          required: true
+          description: The exact question to post.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: on-assigned
+      handler: index.onAssigned
+    - key: get-brief-action
+      handler: index.getBriefAction
+    - key: search-history-action
+      handler: index.searchHistoryAction
+    - key: ask-owner-action
+      handler: index.askOwnerAction
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: icons
+    path: assets/icons
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
