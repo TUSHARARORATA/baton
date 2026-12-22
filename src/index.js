@@ -31,8 +31,8 @@ export async function onAssigned(event) {
   const brief = await loadBrief(issueKey, { asUser: false });
   const h = brief.handover;
   if (!h || !h.toAccountId || h.fromAccountId === h.toAccountId) return;
-  // Only brief real hand-overs (someone to someone), not first assignment of a fresh issue.
-  if (!h.fromAccountId && brief.commentCount === 0) return;
+  // Nothing to hand over yet: a fresh issue with no discussion gets no brief comment.
+  if (brief.commentCount === 0) return;
   const key = `handovers:${issueKey}`;
   const history = (await kvs.get(key)) || [];
   history.push({ at: h.at, from: h.fromName, to: h.toName, health: brief.health.score });
