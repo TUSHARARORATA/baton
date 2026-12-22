@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.957
+Introducing Baton. Sourced handover briefs for Jira, built on Forge.
+
+00:00:05.137 --> 00:00:08.642
+When work changes hands, Baton makes sure the context goes with it.
+
+00:00:09.342 --> 00:00:15.772
+Atlassian's State of Teams report found that teams spend over a quarter of their work week just searching for information.
+
+00:00:15.952 --> 00:00:23.407
+It is worst at a handover. Someone goes on leave, a ticket is reassigned, and the decisions are buried in a long comment thread.
+
+00:00:23.587 --> 00:00:28.443
+The new owner reads everything, or asks around. Both cost time, and things get missed.
+
+00:00:29.243 --> 00:00:37.297
+Baton reads the issue for you. It finds what was decided, what is still open, and what blocks the work, and it links every fact to its source.
+
+00:00:38.097 --> 00:00:43.116
+Here is a real payments story. Tushar is going on leave, so he reassigns it to Alana.
+
+00:00:43.296 --> 00:00:52.430
+The moment the assignee changes, Baton posts a handover comment and mentions Alana. Decisions, open questions and blockers, each with a source link.
+
+00:00:53.510 --> 00:00:58.123
+Alana opens the Baton panel. A health score shows how ready this handover is.
+
+00:00:58.303 --> 00:01:03.506
+Every decision is listed, with who made it and when. One click opens the exact comment.
+
+00:01:03.686 --> 00:01:11.684
+Baton knows open questions from answered ones. The fixed delay question was settled by a later decision, so it is marked as answered.
+
+00:01:11.864 --> 00:01:19.900
+Blockers, design pages, pull requests and linked issues sit in one place, and a fix list says what to sort out before the next handover.
+
+00:01:20.080 --> 00:01:25.779
+Still unsure? Alana asks the previous owner right here, and Baton posts the question as a mention.
+
+00:01:26.859 --> 00:01:33.575
+Baton is also a Rovo agent. Ask it for a brief, and it calls Baton's actions to get the same sourced facts.
+
+00:01:33.755 --> 00:01:39.659
+Ask what to fix first, and it answers with Baton's health score and fix list, with a link to every source.
+
+00:01:40.739 --> 00:01:45.720
+The facts come from a small rules engine, not from guesswork. Thirteen unit tests check it.
+
+00:01:45.900 --> 00:01:53.815
+On this story, six comments became three decisions, one open question, one answered question, and two blockers. Every one is linked.
+
+00:01:54.615 --> 00:02:02.204
+Under the hood, Baton is a Forge app that runs on Atlassian. An issue panel built with U I Kit, and a trigger on reassignment.
+
+00:02:02.384 --> 00:02:08.729
+A Rovo agent with three actions, and Forge storage for the handover history. No data leaves Atlassian.
+
+00:02:08.909 --> 00:02:15.920
+Baton can only read what was written down. If a decision never made it into Jira, the fix list asks you to write it down.
+
+00:02:17.020 --> 00:02:19.672
+Baton. The context changes hands with the work.
