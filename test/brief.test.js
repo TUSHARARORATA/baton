@@ -125,3 +125,15 @@ test('a question answered by a later decision is not open, and is listed as answ
   assert.equal(answered.length, 1);
   assert.equal(answered[0].answerUrl, 'u2');
 });
+
+test('app comments (like Baton\'s own brief) are ignored', () => {
+  const { normaliseComments } = require('../src/brief');
+  const raw = [
+    { id: 1, author: { displayName: 'Ana', accountId: 'a', accountType: 'atlassian' }, created: '2026-12-01T00:00:00Z', body: 'Decision: use backoff.' },
+    { id: 2, author: { displayName: 'baton', accountId: 'b', accountType: 'app' }, created: '2026-12-02T00:00:00Z', body: 'Decision: use backoff.' },
+    { id: 3, author: { displayName: 'Bot', accountId: 'c' }, created: '2026-12-03T00:00:00Z', body: '@Ana you now own this issue. Baton handover brief (health 80/100, Mostly ready):' },
+  ];
+  const out = normaliseComments(raw, 'https://x', 'PAY-2');
+  assert.equal(out.length, 1);
+  assert.equal(out[0].author, 'Ana');
+});

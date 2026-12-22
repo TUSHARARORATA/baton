@@ -66,6 +66,10 @@ function commentUrl(baseUrl, issueKey, commentId) {
 /** Normalise Jira comments into {id, author, accountId, created, text, url}. Oldest first. */
 function normaliseComments(rawComments, baseUrl, issueKey) {
   return (rawComments || [])
+    // Skip comments written by apps and bots (including Baton's own handover comments),
+    // so a brief never quotes itself.
+    .filter((c) => !(c.author && c.author.accountType === 'app'))
+    .filter((c) => !/Baton handover brief \(health/.test(typeof c.body === 'string' ? c.body : adfToText(c.body)))
     .map((c) => ({
       id: String(c.id),
       author: (c.author && c.author.displayName) || 'Unknown',
