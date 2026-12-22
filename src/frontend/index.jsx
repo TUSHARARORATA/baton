@@ -90,7 +90,7 @@ const App = () => {
         <ProgressBar value={health.score / 100} appearance={health.score >= 85 ? 'success' : 'default'} ariaLabel={`Handover health ${health.score} out of 100`} />
         {h ? (
           <Text>
-            Handed over from <Strong>{h.fromName}</Strong> to <Strong>{h.toName}</Strong> on {day(h.at)}. {brief.commentCount} comments, {brief.people.length} people involved.
+            Handed over from <Strong>{h.fromName}</Strong> to <Strong>{h.toName}</Strong> on {day(h.at)}. {brief.commentCount} comment{brief.commentCount === 1 ? "" : "s"}, {brief.people.length} {brief.people.length === 1 ? "person" : "people"} involved.
           </Text>
         ) : (
           <Text>No handover yet. Use this brief to prepare one: fix the items below before you reassign.</Text>
