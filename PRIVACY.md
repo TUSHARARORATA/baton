@@ -8,7 +8,7 @@ Baton is a Forge app for Jira, built by an independent developer.
 When it runs, Baton reads the Jira issue it is working on: summary, description, comments, issue links and remote links. It uses the permissions you grant at install time (read and write Jira work, read Jira users, app storage).
 
 ## What Baton stores
-For each reassigned issue, Baton keeps a short handover history in Forge app storage: the time, the previous and new assignee's display names, and the health score. Only the last 20 handovers per issue are kept. This storage is hosted by Atlassian inside the Forge platform.
+For each reassigned issue, Baton keeps a short handover history in Forge app storage: the time and the health score. No names or account IDs are stored. Only the last 20 handovers per issue are kept. This storage is hosted by Atlassian inside the Forge platform.
 
 ## What Baton writes
 When an issue is reassigned and has discussion, Baton posts one comment on that issue with the handover brief.

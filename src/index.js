@@ -11,7 +11,8 @@ const resolver = new Resolver();
 resolver.define('getBrief', async ({ context }) => {
   const issueKey = context.extension.issue.key;
   const brief = await loadBrief(issueKey, { asUser: true });
-  const history = (await kvs.get(`handovers:${issueKey}`)) || [];
+  const stored = (await kvs.get(`handovers:${issueKey}`)) || [];
+  const history = stored.map((x) => ({ at: x.at, health: x.health }));
   return { brief, history };
 });
 
@@ -35,7 +36,8 @@ export async function onAssigned(event) {
   if (brief.commentCount === 0) return;
   const key = `handovers:${issueKey}`;
   const history = (await kvs.get(key)) || [];
-  history.push({ at: h.at, from: h.fromName, to: h.toName, health: brief.health.score });
+  // No names or account IDs are kept: who handed over to whom is already in Jira's own history.
+  history.push({ at: h.at, health: brief.health.score });
   await kvs.set(key, history.slice(-20));
   await postHandoverComment(issueKey, brief);
 }

@@ -160,7 +160,7 @@ const App = () => {
         </Box>
       ) : null}
 
-      {history.length ? <Text>Past handovers on this issue: {history.map((x) => `${day(x.at)} ${x.from}→${x.to} (${x.health})`).join(' · ')}</Text> : null}
+      {history.length ? <Text>Past handovers on this issue: {history.map((x) => `${day(x.at)} (health ${x.health})`).join(' · ')}</Text> : null}
       <Inline space="space.100">
         <Button appearance="subtle" onClick={load}>
           Refresh
