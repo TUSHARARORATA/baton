@@ -8,16 +8,16 @@
 
 Codegeist 2026 (Atlassian) · Forge app · Jira issue panel · reassignment trigger · Rovo agent · 13 tests
 
-[**Watch the 2½-min demo**](docs/video/baton-demo.mp4) ·
+[**Watch the 2½-min demo**](https://youtu.be/1idLF7tnsGQ) ·
 [**Pitch deck**](docs/Baton-Pitch.pdf) ·
 [**How it works**](#5-how-it-works) ·
 [**Try it**](#4-try-it)
 
-<a href="docs/video/baton-demo.mp4">
+<a href="https://youtu.be/1idLF7tnsGQ">
   <img src="docs/img/video-poster.png" alt="Demo video: Tushar hands a Jira story to Alana, Baton posts a sourced brief, the issue panel shows decisions, questions and blockers, and the Rovo agent answers with sources" width="820">
 </a>
 
-<sub>▶ Click the picture to play the demo video (captions in <a href="docs/video/baton-demo.vtt"><code>baton-demo.vtt</code></a>). Every frame is the real app on a real Jira Cloud site.</sub>
+<sub>▶ Click the picture to watch the demo on YouTube (captions in <a href="docs/video/baton-demo.vtt"><code>baton-demo.vtt</code></a>). Every frame is the real app on a real Jira Cloud site.</sub>
 
 </div>
 
@@ -68,7 +68,7 @@ The worst moment is a **handover**. Someone goes on leave, a ticket is reassigne
 
 ## 4. Try it
 
-**Watch first:** the [demo video](docs/video/baton-demo.mp4) (2 min 22 s).
+**Watch first:** the [demo video](https://youtu.be/1idLF7tnsGQ) ([mp4 copy](docs/video/baton-demo.mp4)) (2 min 22 s).
 
 **Install on your own Jira Cloud site** (Node.js 22 and the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/)):
 
